@@ -47,3 +47,23 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Salin APK release jadi "Smart App v<versi>.apk" (versi dari pubspec.yaml),
+// mis. build/app/outputs/flutter-apk/Smart App v0.1.0.apk.
+// Nama asli app-release.apk tetap ada karena dicari oleh `flutter build apk`.
+afterEvaluate {
+    val versionName = android.defaultConfig.versionName
+    val outputDir = layout.buildDirectory.dir("outputs/flutter-apk")
+    tasks.named("assembleRelease") {
+        doLast {
+            val apk = layout.buildDirectory
+                .file("outputs/apk/release/app-release.apk").get().asFile
+            if (apk.exists()) {
+                val target = outputDir.get().file("Smart App v$versionName.apk").asFile
+                target.parentFile.mkdirs()
+                apk.copyTo(target, overwrite = true)
+                println("APK: ${target.absolutePath}")
+            }
+        }
+    }
+}

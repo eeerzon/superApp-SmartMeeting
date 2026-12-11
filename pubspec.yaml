@@ -1,7 +1,7 @@
 name: smart_meeting_controller
 description: Tablet controller for IoT-based meeting room devices (AC, lighting, audio, IFP, camera, door).
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.0+3
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -14,7 +14,7 @@ dependencies:
 
   package_info_plus: ^8.0.0
   flutter_launcher_icons: ^0.14.4
-  awesome_dialog: ^3.2.0
+  awesome_dialog: 3.2.1  # 3.3.x narik rive_native, gagal build di iOS Simulator
 
   # Storage
   flutter_secure_storage: ^9.2.4
@@ -44,3 +44,4 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/devices/
+    - assets/lang/

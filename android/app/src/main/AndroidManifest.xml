@@ -1,7 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Akses API Smart Meeting & server perintah mini PC (juga di build release). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- usesCleartextTraffic: API & mini PC masih http://, IP mini PC dinamis.
+         allowBackup/fullBackupContent false: token & IP mini PC tidak ikut backup. -->
     <application
-        android:label="smart_meeting_controller"
+        android:label="Smart Meeting Controller"
         android:name="${applicationName}"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

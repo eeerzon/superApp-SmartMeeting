@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smart_meeting_controller/services/lang_service.dart';
 
 /// Dialog konfirmasi sebelum kirim perintah (`perintah[].konfirmasi: true`)
 /// atau aksi penting lain (mis. keluar dari ruangan).
@@ -16,7 +17,7 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Batal'),
+          child: Text(controlBahasa('batal', 'Batal')),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
@@ -47,7 +48,13 @@ Future<Map<String, dynamic>?> showParameterDialog(
     if (p['tipe'] != 'integer') {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Jenis isian "${p['tipe']}" belum didukung aplikasi.'),
+          content: Text(
+            controlBahasa(
+              'isian_tidak_didukung',
+              'Jenis isian "{tipe}" belum didukung aplikasi.',
+              {'tipe': p['tipe']},
+            ),
+          ),
           backgroundColor: const Color(0xFFD6322C),
           behavior: SnackBarBehavior.floating,
           width: 420,
@@ -107,14 +114,14 @@ Future<Map<String, dynamic>?> showParameterDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: Text(controlBahasa('batal', 'Batal')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFFD6322C),
             ),
-            child: const Text('Kirim'),
+            child: Text(controlBahasa('kirim', 'Kirim')),
           ),
         ],
       ),

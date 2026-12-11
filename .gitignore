@@ -24,3 +24,6 @@ build/
 
 # macOS
 .DS_Store
+
+# Kunci API
+lib/helper/secret_keys.dart

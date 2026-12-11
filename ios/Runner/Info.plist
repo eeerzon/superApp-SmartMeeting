@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Aplikasi perlu mengakses jaringan lokal untuk terhubung ke mini PC ruangan dan mengendalikan perangkat meeting.</string>
 </dict>
 </plist>

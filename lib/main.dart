@@ -5,6 +5,7 @@ import 'package:smart_meeting_controller/helper/global_var.dart';
 import 'package:smart_meeting_controller/pages/login_room.dart';
 import 'package:smart_meeting_controller/pages/splash_logo_screen.dart';
 import 'package:smart_meeting_controller/services/api_services.dart';
+import 'package:smart_meeting_controller/services/lang_service.dart';
 import 'package:smart_meeting_controller/services/storage_services.dart';
 
 void main() async {
@@ -14,6 +15,7 @@ void main() async {
     DeviceOrientation.landscapeRight,
   ]);
   ApiService.onUnauthorized = _handleUnauthorized;
+  await LangService.load(await StorageService.getLanguage() ?? 'id');
   runApp(const MyApp());
 }
 
@@ -26,8 +28,11 @@ Future<void> _handleUnauthorized() async {
   await StorageService.removeToken();
   navigatorKey.currentState?.pushAndRemoveUntil(
     MaterialPageRoute(
-      builder: (_) => const LoginRoom(
-        message: 'Akses ruangan sudah dicabut. Masukkan kode setup terbaru.',
+      builder: (_) => LoginRoom(
+        message: controlBahasa(
+          'akses_dicabut',
+          'Akses ruangan sudah dicabut. Masukkan kode setup terbaru.',
+        ),
       ),
     ),
     (_) => false,
@@ -40,7 +45,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Ganti bahasa di sidebar → locale MaterialApp ikut berganti.
+    return ValueListenableBuilder<String>(
+      valueListenable: LangService.langCode,
+      builder: (context, code, _) => _buildApp(Locale(code)),
+    );
+  }
+
+  Widget _buildApp(Locale locale) {
     return MaterialApp(
+      title: 'Smart Meeting Controller',
       navigatorKey: navigatorKey,
       theme: ThemeData(
         textSelectionTheme: const TextSelectionThemeData(
@@ -49,7 +63,7 @@ class MyApp extends StatelessWidget {
           selectionHandleColor: Colors.orange,
         ),
       ),
-      locale: const Locale('id'),
+      locale: locale,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

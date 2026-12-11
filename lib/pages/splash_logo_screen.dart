@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:smart_meeting_controller/pages/dashboard.dart';
 import 'package:smart_meeting_controller/pages/login_room.dart';
+import 'package:smart_meeting_controller/pages/server_setup.dart';
 import 'package:smart_meeting_controller/services/storage_services.dart';
 
 class SplashLogoPage extends StatefulWidget {
@@ -39,15 +40,26 @@ class _SplashLogoPageState extends State<SplashLogoPage> {
     });
   }
 
-  /// Sudah punya token ruangan → dashboard. Belum → halaman input kode.
+  /// Urutan setup: alamat server → kode setup → alamat mini PC → dashboard.
+  /// Langsung ke langkah pertama yang belum diisi.
   Future<void> _navigate() async {
+    final baseUrl = await StorageService.getBaseUrl();
     final token = await StorageService.getToken();
+    final miniPcUrl = await StorageService.getMiniPcUrl();
     if (!mounted) return;
+    bool hasServer = baseUrl != null && baseUrl.isNotEmpty;
     bool hasToken = token != null && token.isNotEmpty;
+    bool hasMiniPc = miniPcUrl != null && miniPcUrl.isNotEmpty;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (_) => hasToken ? const DashboardPage() : const LoginRoom(),
+        builder: (_) => !hasServer
+            ? const ServerSetupPage()
+            : !hasToken
+                ? const LoginRoom()
+                : hasMiniPc
+                    ? const DashboardPage()
+                    : const LoginRoom(startWithMiniPc: true),
       ),
     );
   }
