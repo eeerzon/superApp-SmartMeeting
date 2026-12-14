@@ -320,15 +320,10 @@ button:disabled{cursor:default}
 .vol-note{font-size:12px;color:var(--g600);margin-top:6px}
 .hmeter{position:relative;height:10px;margin-top:14px;border-radius:5px;background:#E4E5E9;overflow:hidden}
 .hmeter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:linear-gradient(to right,#4CAF50 0,#4CAF50 65%,#FFC107 82%,#F44336 100%) left/800px 100% no-repeat;transition:width .12s linear}
-.eq-svg{display:block;width:100%;height:auto;background:#FBFBFC;border:1px solid var(--border);border-radius:14px;touch-action:none;user-select:none}
-.eq-svg .gl,.fx-graph .gl{stroke:#ECEDF0;stroke-width:1}
-.eq-svg .gl.z{stroke:#C9CDD4}
-.eq-svg text,.fx-graph text{font-size:10.5px;fill:#757575;font-family:inherit}
-.eq-svg .curve,.fx-graph .curve{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
-.eq-svg.byp .curve,.fx-graph .byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
-.eq-svg .area{opacity:.14}
-.eq-svg.byp .area{display:none}
-.eq-svg .hd{cursor:grab}
+.fx-graph .gl{stroke:#ECEDF0;stroke-width:1}
+.fx-graph text{font-size:10.5px;fill:#757575;font-family:inherit}
+.fx-graph .curve{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
+.fx-graph .byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
 .geq-svg{display:block;width:100%;height:auto;background:#FBFBFC;border:1px solid var(--border);border-radius:14px;touch-action:none;user-select:none;cursor:ns-resize}
 .geq-svg .gl{stroke:#ECEDF0;stroke-width:1}
 .geq-svg .gl.z{stroke:#C9CDD4;stroke-dasharray:5 4}
@@ -347,15 +342,6 @@ button:disabled{cursor:default}
 .geq-svg.byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
 .geq-svg.byp .area{display:none}
 .geq-svg.byp .dot{stroke:#BDBDBD}
-.eq-svg .hd circle{stroke:#fff;stroke-width:2}
-.eq-svg .hd.on circle{stroke:#14161A;stroke-width:2.5}
-.eq-svg .hd text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.bands{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.band{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--g700)}
-.band i{width:10px;height:10px;border-radius:50%;background:var(--bc)}
-.band small{font-size:11.5px;font-weight:500;color:var(--g600)}
-.band.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 7%,#fff)}
-.band-edit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--g600)}
 .fld select,.fld input{width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:14px;font-weight:600;color:var(--t87);outline:none}
 .fld select:focus,.fld input:focus{border-color:var(--red)}
@@ -368,9 +354,6 @@ button:disabled{cursor:default}
 .prm-h small{font-weight:500;color:var(--g600);font-size:12px;margin-left:4px}
 .prm + .prm{margin-top:6px}
 .ghost.sm{min-height:40px;padding:0 16px 0 12px;font-size:13px;margin-top:10px}
-.seg-mini{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft);border:1.5px solid var(--border)}
-.seg-mini button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--g700)}
-.seg-mini button.on{background:#fff;color:var(--red);box-shadow:0 1px 3px rgba(16,24,40,.12)}
 .fx-graph svg{display:block;width:200px;height:200px;background:#FBFBFC;border:1px solid var(--border);border-radius:14px}
 .fx-graph .thr{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
 
@@ -472,36 +455,6 @@ const FMT = {
   dist: v => `${+v} ms · ≈ ${(v * 0.343).toFixed(1)} m`,
 };
 
-/* ---------- Equalizer: tipe filter, warna band, respons frekuensi (biquad RBJ) ---------- */
-const EQ_TYPES = [['peaking', 'Peaking'], ['lowshelf', 'Low shelf'], ['highshelf', 'High shelf'], ['lowcut', 'Low cut'], ['highcut', 'High cut']];
-const BAND_COLORS = ['#2563EB', '#D6322C', '#16A34A', '#F59E0B', '#7C3AED', '#0891B2'];
-const isCut = b => b.tipe === 'lowcut' || b.tipe === 'highcut';
-/* Batas frekuensi per tipe filter, supaya low cut tidak bisa digeser sampai 20 kHz (memotong semua suara). */
-const FREQ_LIMIT = { lowcut: [20, 1000], lowshelf: [20, 1000], highcut: [1000, 20000], highshelf: [1000, 20000], peaking: [20, 20000] };
-const limitFreq = (tipe, f) => clamp(f, ...(FREQ_LIMIT[tipe] || [20, 20000]));
-function bandDb(b, f, fs = 48000) {
-  const w0 = 2 * Math.PI * b.frek / fs, cs = Math.cos(w0), sn = Math.sin(w0);
-  const alpha = sn / (2 * b.q), A = Math.pow(10, b.gain / 40), s = 2 * Math.sqrt(A) * alpha;
-  let b0, b1, b2, a0, a1, a2;
-  switch (b.tipe) {
-    case 'lowshelf': b0 = A * ((A + 1) - (A - 1) * cs + s); b1 = 2 * A * ((A - 1) - (A + 1) * cs); b2 = A * ((A + 1) - (A - 1) * cs - s);
-      a0 = (A + 1) + (A - 1) * cs + s; a1 = -2 * ((A - 1) + (A + 1) * cs); a2 = (A + 1) + (A - 1) * cs - s; break;
-    case 'highshelf': b0 = A * ((A + 1) + (A - 1) * cs + s); b1 = -2 * A * ((A - 1) + (A + 1) * cs); b2 = A * ((A + 1) + (A - 1) * cs - s);
-      a0 = (A + 1) - (A - 1) * cs + s; a1 = 2 * ((A - 1) - (A + 1) * cs); a2 = (A + 1) - (A - 1) * cs - s; break;
-    case 'lowcut': b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = (1 + cs) / 2; a0 = 1 + alpha; a1 = -2 * cs; a2 = 1 - alpha; break;
-    case 'highcut': b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = (1 - cs) / 2; a0 = 1 + alpha; a1 = -2 * cs; a2 = 1 - alpha; break;
-    default: b0 = 1 + alpha * A; b1 = -2 * cs; b2 = 1 - alpha * A; a0 = 1 + alpha / A; a1 = -2 * cs; a2 = 1 - alpha / A;
-  }
-  const w = 2 * Math.PI * f / fs, c1 = Math.cos(w), c2 = Math.cos(2 * w), s1 = Math.sin(w), s2 = Math.sin(2 * w);
-  const nr = b0 + b1 * c1 + b2 * c2, ni = -(b1 * s1 + b2 * s2), dr = a0 + a1 * c1 + a2 * c2, di = -(a1 * s1 + a2 * s2);
-  return 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di));
-}
-const EQW = 640, EQH = 220, EQL = 40, EQR = 14, EQT = 12, EQB = 26;
-const fx = f => EQL + Math.log10(f / 20) / 3 * (EQW - EQL - EQR);
-const fy = db => EQT + (15 - db) / 30 * (EQH - EQT - EQB);
-const xf = x => 20 * Math.pow(10, (x - EQL) / (EQW - EQL - EQR) * 3);
-const yd = y => 15 - (y - EQT) / (EQH - EQT - EQB) * 30;
-const roundFreq = f => f < 100 ? Math.round(f) : f < 1000 ? Math.round(f / 5) * 5 : f < 10000 ? Math.round(f / 10) * 10 : Math.round(f / 100) * 100;
 /** Ikon channel mixer dari `jenis`; jenis baru cukup ditambah di sini. */
 function chIcon(c) {
   if (c.bisu) return c.tipe === 'input' ? ['mic_off', 'r'] : ['volume_off', 'r'];
@@ -550,7 +503,7 @@ const DEVICES = [
       /* Preset disimpan di server/mini PC (per ruangan), bukan di tablet: pengguna berikutnya bisa memakainya. */
       P('preset_save', 'Simpan preset', 'Mixer', { parameter: { nama: { tipe: 'string', label: 'Nama preset' }, timpa: { tipe: 'boolean' } } }),
       P('preset_delete', 'Hapus preset', 'Mixer', { parameter: { preset: { tipe: 'pilihan', label: 'Preset' } } }),
-      /* Setelan lanjutan per kanal, satu perintah umum: key = jalur setelan, mis. "eq.bands.1.gain". */
+      /* Setelan lanjutan per kanal, satu perintah umum: key = jalur setelan, mis. "eq.geq.2.gain". */
       P('channel_set', 'Ubah setelan kanal', 'Mixer', { parameter: { ...CH_PARAM, key: { tipe: 'string' }, value: { tipe: 'any' } } }),
     ],
   },
@@ -606,14 +559,8 @@ function defaultSettings(c) {
     fase: false,
     eq: {
       bypass: false,
-      /* sederhana = DSP memakai `geq` (6 titik frekuensi tetap, ±12 dB); lanjutan = DSP memakai `bands`. */
-      mode: 'sederhana',
+      /* 6 titik frekuensi tetap; user hanya menaikkan/menurunkan dB (±12). */
       geq: GEQ_FREQS.map((frek, i) => ({ frek, gain: input ? [-2, -1, 0, 2, 3, 1][i] : 0 })),
-      bands: input
-        ? [{ tipe: 'lowcut', frek: 80, gain: 0, q: 0.7 }, { tipe: 'peaking', frek: 200, gain: -10, q: 2.5 },
-           { tipe: 'peaking', frek: 1000, gain: 4, q: 0.5 }, { tipe: 'highshelf', frek: 8000, gain: 2, q: 0.7 }]
-        : [{ tipe: 'lowshelf', frek: 100, gain: 0, q: 0.7 }, { tipe: 'peaking', frek: 500, gain: 0, q: 1 },
-           { tipe: 'peaking', frek: 2000, gain: 0, q: 1 }, { tipe: 'highshelf', frek: 8000, gain: 0, q: 0.7 }],
     },
     comp: { bypass: !input, threshold: -18, ratio: 3, attack: 10, release: 150, makeup: input ? 3 : 0 },
     delay: { bypass: true, ms: 0 },
@@ -667,7 +614,7 @@ const S = {
   sceneRun: null,              // { key, done, total }
   devTab: null, devSel: null,
   chSel: null,                 // { dev, ch }: kanal mixer yang sedang dibuka setelannya
-  chTab: 'eq', eqBand: 1,
+  chTab: 'eq',
   frame: store.get('smc.frame') || 'ipad',
   dialog: null, loading: null,
 };
@@ -1429,32 +1376,6 @@ function volTab(d, c) {
 function fxHead(d, c, fx, note) {
   return `<div class="fx-head">${chToggle(d, c, `${fx}.bypass`, 'Bypass')}<span class="muted">${note}</span></div>`;
 }
-function eqSvg(eq, sel) {
-  let g = '';
-  for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) g += `<line class="gl" x1="${fx(f)}" x2="${fx(f)}" y1="${EQT}" y2="${EQH - EQB}"/>`;
-  for (const db of [-15, -10, -5, 0, 5, 10, 15]) g += `<line class="gl ${db === 0 ? 'z' : ''}" x1="${EQL}" x2="${EQW - EQR}" y1="${fy(db)}" y2="${fy(db)}"/>`;
-  for (const [db, l] of [[15, '+15'], [0, '0'], [-15, '−15']]) g += `<text x="${EQL - 8}" y="${fy(db) + 4}" text-anchor="end">${l}</text>`;
-  for (const [f, l, a] of [[20, '20 Hz', 'start'], [100, '100', 'middle'], [1000, '1 kHz', 'middle'], [10000, '10k', 'middle'], [20000, '20 kHz', 'end']])
-    g += `<text x="${fx(f)}" y="${EQH - 8}" text-anchor="${a}">${l}</text>`;
-  const N = 140, pts = [], selPts = [];
-  for (let i = 0; i <= N; i++) {
-    const f = 20 * Math.pow(1000, i / N);
-    const db = eq.bands.reduce((s, b) => s + bandDb(b, f), 0);
-    pts.push(`${fx(f).toFixed(1)},${fy(clamp(db, -18, 18)).toFixed(1)}`);
-    selPts.push(`${fx(f).toFixed(1)},${fy(clamp(bandDb(eq.bands[sel], f), -18, 18)).toFixed(1)}`);
-  }
-  const color = BAND_COLORS[sel % BAND_COLORS.length];
-  g += `<clipPath id="eq-clip"><rect x="${EQL}" y="${EQT}" width="${EQW - EQL - EQR}" height="${EQH - EQT - EQB}"/></clipPath>
-    <g clip-path="url(#eq-clip)">
-      <polygon class="area" fill="${color}" points="${fx(20)},${fy(0)} ${selPts.join(' ')} ${fx(20000)},${fy(0)}"/>
-      <polyline class="curve" points="${pts.join(' ')}"/>
-    </g>`;
-  eq.bands.forEach((b, j) => {
-    g += `<g class="hd ${j === sel ? 'on' : ''}" data-band="${j}" transform="translate(${fx(b.frek)},${fy(isCut(b) ? 0 : b.gain)})">
-      <circle r="${j === sel ? 12 : 10}" fill="${BAND_COLORS[j % BAND_COLORS.length]}"/><text>${j + 1}</text></g>`;
-  });
-  return g;
-}
 function geqSvg(eq, active = -1) {
   const pts = eq.geq.map((b, i) => [gx(i), gy(b.gain)]);
   /* Kurva halus (Catmull-Rom ke Bezier) melewati semua titik. */
@@ -1490,32 +1411,13 @@ function geqSvg(eq, active = -1) {
   });
   return g;
 }
-function eqCtrl(d, c) {
-  const i = Math.min(S.eqBand, c.eq.bands.length - 1), b = c.eq.bands[i];
-  const attrs = k => `class="eq-in" data-id="${d.id_perangkat}" data-ch="${c.id}" data-band="${i}" data-k="${k}"`;
-  return `<div class="bands">${c.eq.bands.map((bb, j) => `<button class="band ${j === i ? 'on' : ''}" style="--bc:${BAND_COLORS[j % BAND_COLORS.length]}" data-action="eq-band" data-value="${j}">
-      <i></i>Band ${j + 1}<small>${EQ_TYPES.find(t => t[0] === bb.tipe)?.[1]} · ${fmtHz(bb.frek)}</small></button>`).join('')}</div>
-    <div class="band-edit">
-      <label class="fld"><span>Band ${i + 1}</span><select ${attrs('tipe')}>${EQ_TYPES.map(([v, l]) => `<option value="${v}" ${v === b.tipe ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label class="fld"><span>Frek (Hz)</span><input type="number" ${attrs('frek')} min="20" max="20000" step="1" value="${b.frek}"></label>
-      <label class="fld"><span>Gain (dB)</span><input type="number" ${attrs('gain')} min="-15" max="15" step="0.5" value="${b.gain}" ${isCut(b) ? 'disabled title="Tidak dipakai di filter cut"' : ''}></label>
-      <label class="fld"><span>Lebar (Q)</span><input type="number" ${attrs('q')} min="0.1" max="10" step="0.1" value="${b.q}"></label>
-    </div>`;
-}
 function eqTab(d, c) {
-  const i = Math.min(S.eqBand, c.eq.bands.length - 1);
-  const adv = c.eq.mode === 'lanjutan';
-  const modeSeg = `<div class="seg-mini" role="radiogroup" aria-label="Mode equalizer">${[['sederhana', 'Sederhana'], ['lanjutan', 'Lanjutan']].map(([v, l]) =>
-    `<button class="${c.eq.mode === v ? 'on' : ''}" role="radio" aria-checked="${c.eq.mode === v}" data-action="eq-mode" data-id="${d.id_perangkat}" data-ch="${c.id}" data-value="${v}">${l}</button>`).join('')}</div>`;
-  const head = `<div class="fx-head">${chToggle(d, c, 'eq.bypass', 'Bypass')}${modeSeg}
-    <span class="muted">${adv ? 'Untuk teknisi: geser titik pada grafik, atau ubah angka di bawah' : 'Geser titik ke atas untuk memperkuat, ke bawah untuk meredam'}</span></div>`;
-  if (!adv) return `${head}
+  const head = `<div class="fx-head">${chToggle(d, c, 'eq.bypass', 'Bypass')}
+    <span class="muted">Geser titik ke atas untuk memperkuat, ke bawah untuk meredam</span></div>`;
+  return `${head}
     <svg class="geq-svg ${c.eq.bypass ? 'byp' : ''}" id="geq-svg" viewBox="0 0 ${GW} ${GH}" data-id="${d.id_perangkat}" data-ch="${c.id}"
       role="group" aria-label="Equalizer 6 titik">${geqSvg(c.eq)}</svg>
     <div><button class="ghost sm" data-action="tone-reset" data-id="${d.id_perangkat}" data-ch="${c.id}">${ic('restart_alt', 'r')}Reset ke 0 dB</button></div>`;
-  return `${head}
-    <svg class="eq-svg ${c.eq.bypass ? 'byp' : ''}" id="eq-svg" viewBox="0 0 ${EQW} ${EQH}" data-id="${d.id_perangkat}" data-ch="${c.id}">${eqSvg(c.eq, i)}</svg>
-    <div id="eq-ctrl">${eqCtrl(d, c)}</div>`;
 }
 function compGraph(k) {
   const W = 200, P = 20, sc = v => P + (v + 60) / 60 * (W - 2 * P), y = v => W - sc(v);
@@ -1658,16 +1560,6 @@ const A = {
   'ch-open': (el) => { S.chSel = { dev: el.dataset.id, ch: el.dataset.ch }; render(); $('.main').scrollTop = 0; },
   'ch-back': () => { S.chSel = null; render(); },
   'ch-tab': (el) => { S.chTab = el.dataset.value; render(); },
-  'eq-band': (el) => { S.eqBand = +el.dataset.value; render(); },
-  'eq-mode': async (el) => {
-    const { d, c } = chOf(el), mode = el.dataset.value;
-    if (c.eq.mode === mode) return;
-    if (mode === 'lanjutan') {
-      const ok = await confirmDialog('Pakai mode lanjutan?', 'Mode ini untuk teknisi audio. Equalizer 6 titik tidak dipakai, diganti 4 band equalizer yang frekuensi, gain, dan lebarnya diatur penuh.', 'Pakai mode lanjutan');
-      if (!ok) return;
-    }
-    chSet(d, c, 'eq.mode', mode, `${chLabel(c)}: equalizer mode ${mode}`);
-  },
   'tone-reset': (el) => { const { d, c } = chOf(el); chSet(d, c, 'eq.geq', GEQ_FREQS.map(frek => ({ frek, gain: 0 })), `${chLabel(c)}: equalizer direset ke 0 dB`); },
   'ch-toggle': (el) => {
     const { d, c } = chOf(el), key = el.dataset.key, on = !getPath(c, key);
@@ -1741,15 +1633,6 @@ document.addEventListener('change', e => {
       }
       runCommand(d, findP(d, 'preset_recall'), { preset: v }, `Preset "${v}" diterapkan`);
     })();
-  } else if (t.classList.contains('eq-in')) {
-    const { d, c } = chOf(t), i = +t.dataset.band, k = t.dataset.k;
-    const b = c.eq.bands[i];
-    const lim = { frek: FREQ_LIMIT[b.tipe] || [20, 20000], gain: [-15, 15], q: [0.1, 10] }[k];
-    const v = k === 'tipe' ? t.value : clamp(+t.value || 0, ...lim);
-    // Ganti tipe → frekuensi ikut disesuaikan ke batas tipe baru.
-    const key = k === 'tipe' ? `eq.bands.${i}` : `eq.bands.${i}.${k}`;
-    const value = k === 'tipe' ? { tipe: v, frek: limitFreq(v, b.frek) } : v;
-    chSet(d, c, key, value, `${chLabel(c)}: Band ${i + 1} ${k === 'tipe' ? EQ_TYPES.find(x => x[0] === v)[1] : k === 'frek' ? fmtHz(v) : k === 'gain' ? fmtDb(v) : 'Q ' + v}`);
   } else if (t.classList.contains('pslider') && t.dataset.kode) {
     const d = devById(t.dataset.id);
     runCommand(d, findP(d, t.dataset.kode), { [t.dataset.name]: +t.value });
@@ -1779,43 +1662,6 @@ setInterval(() => {
   els.forEach(el => { el.style[el.dataset.dir === 'h' ? 'width' : 'height'] = Math.round((lv[el.dataset.meter] ?? 0) * 100) + '%'; });
 }, 120);
 
-/* Geser titik band di grafik EQ: tampilan diperbarui langsung, perintah dikirim saat dilepas. */
-let eqDrag = null;
-function redrawEq() {
-  const { svg, d, c } = eqDrag;
-  svg.innerHTML = eqSvg(c.eq, S.eqBand);
-  const ctrl = $('#eq-ctrl'); if (ctrl) ctrl.innerHTML = eqCtrl(d, c);
-}
-document.addEventListener('pointerdown', e => {
-  const h = e.target.closest('#eq-svg .hd');
-  if (!h) return;
-  const svg = h.ownerSVGElement, d = devById(svg.dataset.id);
-  const c = S.states[d.id_perangkat]?.channels?.find(x => x.id === svg.dataset.ch);
-  if (!c) return;
-  S.eqBand = +h.dataset.band;
-  eqDrag = { svg, d, c, j: S.eqBand, moved: false };
-  svg.setPointerCapture(e.pointerId);
-  e.preventDefault();
-  redrawEq();
-});
-document.addEventListener('pointermove', e => {
-  if (!eqDrag) return;
-  const { svg, c, j } = eqDrag, r = svg.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * EQW, y = (e.clientY - r.top) / r.height * EQH;
-  const b = c.eq.bands[j];
-  b.frek = limitFreq(b.tipe, roundFreq(clamp(xf(x), 20, 20000)));
-  if (!isCut(b)) b.gain = Math.round(clamp(yd(y), -15, 15) * 2) / 2;
-  eqDrag.moved = true;
-  redrawEq();
-});
-document.addEventListener('pointerup', () => {
-  if (!eqDrag) return;
-  const { d, c, j, moved } = eqDrag;
-  eqDrag = null;
-  if (!moved) return;
-  const b = c.eq.bands[j];
-  chSet(d, c, `eq.bands.${j}`, { frek: b.frek, gain: b.gain }, `${chLabel(c)}: Band ${j + 1} ${fmtHz(b.frek)}, ${fmtDb(b.gain)}`);
-});
 /* Equalizer sederhana: tekan di mana saja pada kolom frekuensi lalu geser naik/turun. */
 let geqDrag = null;
 const geqCtx = svg => {
