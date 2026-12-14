@@ -211,6 +211,9 @@ button:disabled{cursor:default}
 .bar i{display:block;height:100%;background:var(--red)}
 .wrap8{display:flex;flex-wrap:wrap;gap:8px}
 .wrap8.mt{margin-top:12px}
+.info-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.info-row::-webkit-scrollbar{display:none}
+.info-row .ichip{flex:1 0 auto;white-space:nowrap}
 .cpill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 6px;border-radius:999px;background:#fff;border:1.5px solid var(--border);font-size:14px;font-weight:600;color:var(--g700);white-space:nowrap}
 .cpill:hover{background:#FAFAFA}
 .cpill .ci{width:36px;height:36px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g600)}
@@ -259,7 +262,27 @@ button:disabled{cursor:default}
 .mixer{display:flex;flex-wrap:wrap;gap:16px 20px}
 .mx-label{font-size:11.5px;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
 .mx-group{min-width:0;max-width:100%}
-.mx-strips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.mx-strips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:16px}
+.mx-strips::-webkit-scrollbar{display:none}
+.mx-strips .strip{flex:none;scroll-snap-align:start}
+.mx-scroll{position:relative}
+.mx-scroll::before,.mx-scroll::after{content:"";position:absolute;top:0;bottom:0;width:40px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.mx-scroll::before{left:0;background:linear-gradient(to right,#fff,rgba(255,255,255,0))}
+.mx-scroll::after{right:0;background:linear-gradient(to left,#fff,rgba(255,255,255,0))}
+.mx-card.more-l .mx-scroll::before,.mx-card.more-r .mx-scroll::after{opacity:1}
+.mx-nav{display:flex;gap:8px;flex:none}
+.mx-card.no-ovf .mx-nav{display:none}
+.tile-t b .cnt{margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--chip);font-size:11.5px;font-weight:600;color:var(--g600);vertical-align:2px}
+.mst{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:14px;background:var(--red-50);border:1.5px solid var(--red-sel)}
+.mst-db{min-width:72px;text-align:right;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mst.muted .mst-db{color:var(--g500)}
+.mst .hmeter{margin-top:8px}
+.mst .st-mute.wide{min-width:112px}
+.st-head.row{width:auto;flex-direction:row;gap:8px;padding:8px 8px 8px 10px}
+.st-head.row .st-name{width:auto;height:auto;font-size:14px}
+.st-head.row .st-ic{color:var(--red)}
+.lockable{position:relative}
+@container (max-width:700px){.mst{grid-template-columns:auto 1fr auto}.mst-ctl{grid-column:1/-1;grid-row:2}}
 .st-ic{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--g700);flex:none}
 .st-ic .mi{font-size:16px}
 .strip.master .st-ic{color:var(--red)}
@@ -272,7 +295,20 @@ button:disabled{cursor:default}
 .ichip.link:hover{background:var(--red-50)}
 .strip{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:14px;background:var(--soft);border:1.5px solid transparent}
 .strip.master{background:var(--red-50);border-color:var(--red-sel)}
+.st-head{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 6px;border-radius:12px;background:#fff;border:1.5px solid var(--border);box-shadow:0 1px 2px rgba(16,24,40,.06);transition:background .15s,border-color .15s,transform .1s}
+.st-head:hover{border-color:var(--red-sel)}
+.st-head:active{transform:scale(.97);background:var(--red-50);border-color:var(--red)}
 .st-name{width:100%;height:30px;font-size:12px;font-weight:700;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st-go{display:flex;align-items:center;gap:2px;height:22px;padding:0 4px 0 8px;border-radius:999px;background:var(--red-50);color:var(--red);font-size:11px;font-weight:700}
+.st-go .mi{font-size:13px}
+.st-go .mi:last-child{font-size:15px}
+.st-link.ket{display:block;color:var(--g600);font-weight:500;text-align:center}
+.fader-lock{position:absolute;inset:0;display:grid;place-items:center;color:var(--g700);cursor:not-allowed;z-index:1}
+.fader-lock .mi{font-size:18px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mute-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--g700);line-height:1.4}
+.mute-note .mi{font-size:18px;color:var(--g600)}
+.pslider:disabled{opacity:.45}
+.circle-btn:disabled{opacity:.4;cursor:default}
 .st-db{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .strip.muted .st-db{color:var(--g500)}
 .st-body{display:flex;gap:8px}
@@ -290,10 +326,7 @@ button:disabled{cursor:default}
 .st-mute.on{background:var(--red);border-color:var(--red);color:#fff}
 
 .st-ic{font-size:13px;font-weight:800;color:var(--t87)}
-.st-ic:hover,.st-name:hover{color:var(--red)}
-.st-set{display:flex;align-items:center;gap:3px;height:28px;margin-top:-4px;padding:0 8px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--g600)}
-.st-set .mi{font-size:14px}
-.st-set:hover{background:#ECECEF;color:var(--red)}
+
 .mx-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sel-wrap{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 6px;border-radius:999px;border:1.5px solid var(--border);background:#fff;cursor:pointer}
 .sel-wrap .ci{width:36px;height:36px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g600)}
@@ -320,15 +353,10 @@ button:disabled{cursor:default}
 .vol-note{font-size:12px;color:var(--g600);margin-top:6px}
 .hmeter{position:relative;height:10px;margin-top:14px;border-radius:5px;background:#E4E5E9;overflow:hidden}
 .hmeter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:linear-gradient(to right,#4CAF50 0,#4CAF50 65%,#FFC107 82%,#F44336 100%) left/800px 100% no-repeat;transition:width .12s linear}
-.eq-svg{display:block;width:100%;height:auto;background:#FBFBFC;border:1px solid var(--border);border-radius:14px;touch-action:none;user-select:none}
-.eq-svg .gl,.fx-graph .gl{stroke:#ECEDF0;stroke-width:1}
-.eq-svg .gl.z{stroke:#C9CDD4}
-.eq-svg text,.fx-graph text{font-size:10.5px;fill:#757575;font-family:inherit}
-.eq-svg .curve,.fx-graph .curve{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
-.eq-svg.byp .curve,.fx-graph .byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
-.eq-svg .area{opacity:.14}
-.eq-svg.byp .area{display:none}
-.eq-svg .hd{cursor:grab}
+.fx-graph .gl{stroke:#ECEDF0;stroke-width:1}
+.fx-graph text{font-size:10.5px;fill:#757575;font-family:inherit}
+.fx-graph .curve{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
+.fx-graph .byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
 .geq-svg{display:block;width:100%;height:auto;background:#FBFBFC;border:1px solid var(--border);border-radius:14px;touch-action:none;user-select:none;cursor:ns-resize}
 .geq-svg .gl{stroke:#ECEDF0;stroke-width:1}
 .geq-svg .gl.z{stroke:#C9CDD4;stroke-dasharray:5 4}
@@ -347,15 +375,6 @@ button:disabled{cursor:default}
 .geq-svg.byp .curve{stroke:#BDBDBD;stroke-dasharray:6 4}
 .geq-svg.byp .area{display:none}
 .geq-svg.byp .dot{stroke:#BDBDBD}
-.eq-svg .hd circle{stroke:#fff;stroke-width:2}
-.eq-svg .hd.on circle{stroke:#14161A;stroke-width:2.5}
-.eq-svg .hd text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.bands{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.band{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--g700)}
-.band i{width:10px;height:10px;border-radius:50%;background:var(--bc)}
-.band small{font-size:11.5px;font-weight:500;color:var(--g600)}
-.band.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 7%,#fff)}
-.band-edit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--g600)}
 .fld select,.fld input{width:100%;height:44px;padding:0 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:14px;font-weight:600;color:var(--t87);outline:none}
 .fld select:focus,.fld input:focus{border-color:var(--red)}
@@ -368,9 +387,6 @@ button:disabled{cursor:default}
 .prm-h small{font-weight:500;color:var(--g600);font-size:12px;margin-left:4px}
 .prm + .prm{margin-top:6px}
 .ghost.sm{min-height:40px;padding:0 16px 0 12px;font-size:13px;margin-top:10px}
-.seg-mini{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft);border:1.5px solid var(--border)}
-.seg-mini button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--g700)}
-.seg-mini button.on{background:#fff;color:var(--red);box-shadow:0 1px 3px rgba(16,24,40,.12)}
 .fx-graph svg{display:block;width:200px;height:200px;background:#FBFBFC;border:1px solid var(--border);border-radius:14px}
 .fx-graph .thr{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
 
@@ -472,36 +488,6 @@ const FMT = {
   dist: v => `${+v} ms · ≈ ${(v * 0.343).toFixed(1)} m`,
 };
 
-/* ---------- Equalizer: tipe filter, warna band, respons frekuensi (biquad RBJ) ---------- */
-const EQ_TYPES = [['peaking', 'Peaking'], ['lowshelf', 'Low shelf'], ['highshelf', 'High shelf'], ['lowcut', 'Low cut'], ['highcut', 'High cut']];
-const BAND_COLORS = ['#2563EB', '#D6322C', '#16A34A', '#F59E0B', '#7C3AED', '#0891B2'];
-const isCut = b => b.tipe === 'lowcut' || b.tipe === 'highcut';
-/* Batas frekuensi per tipe filter, supaya low cut tidak bisa digeser sampai 20 kHz (memotong semua suara). */
-const FREQ_LIMIT = { lowcut: [20, 1000], lowshelf: [20, 1000], highcut: [1000, 20000], highshelf: [1000, 20000], peaking: [20, 20000] };
-const limitFreq = (tipe, f) => clamp(f, ...(FREQ_LIMIT[tipe] || [20, 20000]));
-function bandDb(b, f, fs = 48000) {
-  const w0 = 2 * Math.PI * b.frek / fs, cs = Math.cos(w0), sn = Math.sin(w0);
-  const alpha = sn / (2 * b.q), A = Math.pow(10, b.gain / 40), s = 2 * Math.sqrt(A) * alpha;
-  let b0, b1, b2, a0, a1, a2;
-  switch (b.tipe) {
-    case 'lowshelf': b0 = A * ((A + 1) - (A - 1) * cs + s); b1 = 2 * A * ((A - 1) - (A + 1) * cs); b2 = A * ((A + 1) - (A - 1) * cs - s);
-      a0 = (A + 1) + (A - 1) * cs + s; a1 = -2 * ((A - 1) + (A + 1) * cs); a2 = (A + 1) + (A - 1) * cs - s; break;
-    case 'highshelf': b0 = A * ((A + 1) + (A - 1) * cs + s); b1 = -2 * A * ((A - 1) + (A + 1) * cs); b2 = A * ((A + 1) + (A - 1) * cs - s);
-      a0 = (A + 1) - (A - 1) * cs + s; a1 = 2 * ((A - 1) - (A + 1) * cs); a2 = (A + 1) - (A - 1) * cs - s; break;
-    case 'lowcut': b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = (1 + cs) / 2; a0 = 1 + alpha; a1 = -2 * cs; a2 = 1 - alpha; break;
-    case 'highcut': b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = (1 - cs) / 2; a0 = 1 + alpha; a1 = -2 * cs; a2 = 1 - alpha; break;
-    default: b0 = 1 + alpha * A; b1 = -2 * cs; b2 = 1 - alpha * A; a0 = 1 + alpha / A; a1 = -2 * cs; a2 = 1 - alpha / A;
-  }
-  const w = 2 * Math.PI * f / fs, c1 = Math.cos(w), c2 = Math.cos(2 * w), s1 = Math.sin(w), s2 = Math.sin(2 * w);
-  const nr = b0 + b1 * c1 + b2 * c2, ni = -(b1 * s1 + b2 * s2), dr = a0 + a1 * c1 + a2 * c2, di = -(a1 * s1 + a2 * s2);
-  return 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di));
-}
-const EQW = 640, EQH = 220, EQL = 40, EQR = 14, EQT = 12, EQB = 26;
-const fx = f => EQL + Math.log10(f / 20) / 3 * (EQW - EQL - EQR);
-const fy = db => EQT + (15 - db) / 30 * (EQH - EQT - EQB);
-const xf = x => 20 * Math.pow(10, (x - EQL) / (EQW - EQL - EQR) * 3);
-const yd = y => 15 - (y - EQT) / (EQH - EQT - EQB) * 30;
-const roundFreq = f => f < 100 ? Math.round(f) : f < 1000 ? Math.round(f / 5) * 5 : f < 10000 ? Math.round(f / 10) * 10 : Math.round(f / 100) * 100;
 /** Ikon channel mixer dari `jenis`; jenis baru cukup ditambah di sini. */
 function chIcon(c) {
   if (c.bisu) return c.tipe === 'input' ? ['mic_off', 'r'] : ['volume_off', 'r'];
@@ -550,7 +536,7 @@ const DEVICES = [
       /* Preset disimpan di server/mini PC (per ruangan), bukan di tablet: pengguna berikutnya bisa memakainya. */
       P('preset_save', 'Simpan preset', 'Mixer', { parameter: { nama: { tipe: 'string', label: 'Nama preset' }, timpa: { tipe: 'boolean' } } }),
       P('preset_delete', 'Hapus preset', 'Mixer', { parameter: { preset: { tipe: 'pilihan', label: 'Preset' } } }),
-      /* Setelan lanjutan per kanal, satu perintah umum: key = jalur setelan, mis. "eq.bands.1.gain". */
+      /* Setelan lanjutan per kanal, satu perintah umum: key = jalur setelan, mis. "eq.geq.2.gain". */
       P('channel_set', 'Ubah setelan kanal', 'Mixer', { parameter: { ...CH_PARAM, key: { tipe: 'string' }, value: { tipe: 'any' } } }),
     ],
   },
@@ -576,8 +562,13 @@ const TRUTH = {
       { id: 'mic2', no: 2, nama: 'Mic Meja', tipe: 'input', jenis: 'mic', gain: -12, bisu: true },
       { id: 'wl1', no: 3, nama: 'Mic Wireless 1', tipe: 'input', jenis: 'wireless', gain: -3, bisu: false },
       { id: 'wl2', no: 4, nama: 'Mic Wireless 2', tipe: 'input', jenis: 'wireless', gain: -20, bisu: false },
+      { id: 'mic3', no: 5, nama: 'Mic Podium', tipe: 'input', jenis: 'mic', gain: -6, bisu: false },
+      { id: 'wl3', no: 6, nama: 'Mic Wireless 3', tipe: 'input', jenis: 'wireless', gain: -8, bisu: false },
+      { id: 'mic4', no: 7, nama: 'Mic Tamu', tipe: 'input', jenis: 'mic', gain: -10, bisu: false },
+      { id: 'pc', no: 8, nama: 'Audio PC', tipe: 'input', jenis: 'line', gain: -4, bisu: false },
       { id: 'spk', no: 1, nama: 'Speaker Ruangan', tipe: 'output', jenis: 'speaker', gain: -6, bisu: false, id_perangkat: 'audio-1' },
-      { id: 'vc', no: 2, nama: 'Kirim ke Video Call', tipe: 'output', jenis: 'vc', gain: -12, bisu: false },
+      /* Suara mic ruangan yang dikirim ke PC/codec video call (Zoom, Meet, Teams): ini yang didengar peserta online. */
+      { id: 'vc', no: 2, nama: 'Peserta Online', ket: 'Zoom / Meet', tipe: 'output', jenis: 'vc', gain: -12, bisu: false },
       { id: 'master', nama: 'Master', tipe: 'master', jenis: 'master', gain: 0, bisu: false },
     ],
     /* bawaan = dibuat admin, tidak bisa ditimpa/dihapus dari tablet. */
@@ -606,14 +597,8 @@ function defaultSettings(c) {
     fase: false,
     eq: {
       bypass: false,
-      /* sederhana = DSP memakai `geq` (6 titik frekuensi tetap, ±12 dB); lanjutan = DSP memakai `bands`. */
-      mode: 'sederhana',
+      /* 6 titik frekuensi tetap; user hanya menaikkan/menurunkan dB (±12). */
       geq: GEQ_FREQS.map((frek, i) => ({ frek, gain: input ? [-2, -1, 0, 2, 3, 1][i] : 0 })),
-      bands: input
-        ? [{ tipe: 'lowcut', frek: 80, gain: 0, q: 0.7 }, { tipe: 'peaking', frek: 200, gain: -10, q: 2.5 },
-           { tipe: 'peaking', frek: 1000, gain: 4, q: 0.5 }, { tipe: 'highshelf', frek: 8000, gain: 2, q: 0.7 }]
-        : [{ tipe: 'lowshelf', frek: 100, gain: 0, q: 0.7 }, { tipe: 'peaking', frek: 500, gain: 0, q: 1 },
-           { tipe: 'peaking', frek: 2000, gain: 0, q: 1 }, { tipe: 'highshelf', frek: 8000, gain: 0, q: 0.7 }],
     },
     comp: { bypass: !input, threshold: -18, ratio: 3, attack: 10, release: 150, makeup: input ? 3 : 0 },
     delay: { bypass: true, ms: 0 },
@@ -667,7 +652,7 @@ const S = {
   sceneRun: null,              // { key, done, total }
   devTab: null, devSel: null,
   chSel: null,                 // { dev, ch }: kanal mixer yang sedang dibuka setelannya
-  chTab: 'eq', eqBand: 1,
+  chTab: 'eq',
   frame: store.get('smc.frame') || 'ipad',
   dialog: null, loading: null,
 };
@@ -1241,8 +1226,8 @@ function controlSection(d, st, pending) {
     <div class="tgrid-wrap"><div class="tgrid">${tiles.join('')}</div></div>
   </div>`;
 }
-function deviceTile([n, v], title, subtitle, trailing = '', child = '') {
-  return `<div class="tile">
+function deviceTile([n, v], title, subtitle, trailing = '', child = '', cls = '') {
+  return `<div class="tile ${cls}">
     <div class="tile-h"><span class="tile-ic">${ic(n, v)}</span>
       <div class="tile-t"><b>${esc(title)}</b>${subtitle ? `<small>${esc(subtitle)}</small>` : ''}</div>${trailing}</div>
     ${child ? `<div class="tile-c">${child}</div>` : ''}
@@ -1312,7 +1297,7 @@ function infoTile(d, st) {
     const c = S.states[m.id_perangkat]?.channels?.find(ch => ch.id_perangkat === d.id_perangkat);
     if (c) route = { m, c };
   }
-  const child = `<div class="wrap8">
+  const child = `<div class="info-row">
     ${route ? `<button class="ichip link" data-action="dev-unit-any" data-id="${route.m.id_perangkat}">${ic('link', 'r')}<span><small>Jalur audio</small><b>${esc(route.m.nama)} · ${esc(route.c.nama)}</b></span></button>` : ''}
     ${chip(['qr_code_2', 'r'], 'Nomor seri', d.sn ?? '-')}
     ${chip(['lan', 'o'], 'Alamat IP', d.ip ?? '-')}
@@ -1320,7 +1305,7 @@ function infoTile(d, st) {
     ${chip(['memory', 'r'], 'Jenis kontrol', d.jenis_kontrol ?? '-')}
     ${suhu != null ? chip(['thermostat', 'r'], 'Suhu', `${suhu}°C`) : ''}
   </div>`;
-  return deviceTile(['info', 'o'], 'Informasi Perangkat', kategoriOf(d), '', child);
+  return deviceTile(['info', 'o'], 'Informasi Perangkat', kategoriOf(d), '', child, 'span2');
 }
 /* Mixer: satu strip per channel = nama, gain (dB), fader + meter level, tombol bisu. */
 /* Pemicu simpan preset: muncul sendiri begitu setelan berbeda dari preset aktif, hilang setelah disimpan/dikembalikan. */
@@ -1337,29 +1322,41 @@ function presetBar(d, st) {
 function mixerTile(d, st) {
   const id = d.id_perangkat, chs = isOnline(st) ? st.channels : null;
   const head = (extra = '') => `<div class="tile-h"><span class="tile-ic">${ic('tune', 'r')}</span>
-    <div class="tile-t"><b>Mixer Audio</b><small>Atur gain dan bisukan tiap channel input dan output</small></div>${extra}</div>`;
+    <div class="tile-t"><b>Mixer Audio</b><small>Master mengatur volume keseluruhan semua output</small></div>${extra}</div>`;
   if (!chs) return `<div class="tile span2">${head()}<div class="tile-c"><div class="card-info first">Status channel belum diketahui</div></div></div>`;
   const strip = c => {
     const muteIcon = c.tipe === 'input' ? (c.bisu ? 'mic_off' : 'mic') : (c.bisu ? 'volume_off' : 'volume_up');
     const p = (c.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100;
     const linked = c.id_perangkat ? devById(c.id_perangkat) : null;
     return `<div class="strip ${c.bisu ? 'muted' : ''} ${c.tipe === 'master' ? 'master' : ''}">
-      <button class="st-ic" data-action="ch-open" data-id="${id}" data-ch="${c.id}" title="Setelan ${esc(chLabel(c))}">${c.no ?? icon(chIcon(c))}</button>
-      <button class="st-name" data-action="ch-open" data-id="${id}" data-ch="${c.id}" title="${esc(c.nama)}">${esc(c.nama)}</button>
-      ${linked ? `<button class="st-link" data-action="dev-unit-any" data-id="${linked.id_perangkat}" title="Buka ${esc(linked.nama)}">${ic('link', 'r')}<span class="ell">${esc(linked.nama)}</span></button>` : '<span class="st-link none"></span>'}
+      <button class="st-head" data-action="ch-open" data-id="${id}" data-ch="${c.id}" aria-label="Atur ${esc(chLabel(c))}">
+        <span class="st-ic">${c.no ?? icon(chIcon(c))}</span>
+        <span class="st-name">${esc(c.nama)}</span>
+        <span class="st-go">${ic('tune', 'r')}Atur${ic('chevron_right', 'r')}</span>
+      </button>
+      ${linked ? `<button class="st-link" data-action="dev-unit-any" data-id="${linked.id_perangkat}" title="Buka ${esc(linked.nama)}">${ic('link', 'r')}<span class="ell">${esc(linked.nama)}</span></button>`
+        : c.ket ? `<span class="st-link ket ell" title="${esc(c.ket)}">${esc(c.ket)}</span>` : '<span class="st-link none"></span>'}
       <div class="st-db" data-db="${c.id}">${fmtDb(c.gain)}</div>
       <div class="st-body">
         <div class="fader"><i class="zero" style="bottom:${-GAIN_MIN / (GAIN_MAX - GAIN_MIN) * 100}%" title="0 dB"></i>
           <input type="range" class="pslider vfader" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${c.gain}" style="--p:${p}%"
-            data-id="${id}" data-ch="${c.id}" aria-label="Gain ${esc(c.nama)}"></div>
+            data-id="${id}" data-ch="${c.id}" aria-label="Gain ${esc(c.nama)}" ${c.bisu ? 'disabled' : ''}>
+          ${c.bisu ? `<button class="fader-lock" data-action="muted-hint" data-id="${id}" data-ch="${c.id}" aria-label="${esc(c.nama)} sedang dibisukan">${ic('lock', 'r')}</button>` : ''}</div>
         <div class="meter"><i data-meter="${c.id}"></i></div>
       </div>
       <button class="st-mute ${c.bisu ? 'on' : ''}" data-action="ch-mute" data-id="${id}" data-ch="${c.id}" aria-pressed="${c.bisu}">${ic(muteIcon, 'r')}${c.bisu ? 'Muted' : 'Mute'}</button>
-      <button class="st-set" data-action="ch-open" data-id="${id}" data-ch="${c.id}">${ic('tune', 'r')}Setelan</button>
     </div>`;
   };
-  const group = (label, list) => list.length ? `<div class="mx-group"><div class="mx-label">${label}</div><div class="mx-strips">${list.map(strip).join('')}</div></div>` : '';
-  const inputs = chs.filter(c => c.tipe === 'input');
+  /* Jumlah kanal tidak tetap: geser (swipe) sebagai cara utama, panah sebagai petunjuk + alternatif, bayangan tepi = masih ada kanal. */
+  const stripCard = (key, title, iconName, sub, list) => !list.length ? '' : `<div class="tile span2 mx-card">
+    <div class="tile-h"><span class="tile-ic">${ic(iconName, 'r')}</span>
+      <div class="tile-t"><b>${title} <span class="cnt">${list.length} kanal</span></b><small>${sub}</small></div>
+      <div class="mx-nav">
+        <button class="circle-btn" data-action="strip-scroll" data-dir="-1" aria-label="Kanal sebelumnya">${ic('chevron_left', 'r')}</button>
+        <button class="circle-btn" data-action="strip-scroll" data-dir="1" aria-label="Kanal berikutnya">${ic('chevron_right', 'r')}</button>
+      </div></div>
+    <div class="mx-scroll"><div class="mx-strips" data-scroller="${id}-${key}">${list.map(strip).join('')}</div></div>
+  </div>`;
   const allMuted = chs.filter(c => c.tipe !== 'master').every(c => c.bisu);
   const presets = st.presets || [], cur = presets.find(p => p.nama === st.preset);
   const opt = p => `<option value="${esc(p.nama)}" ${p.nama === st.preset ? 'selected' : ''}>${esc(p.nama)}${p.nama === st.preset && st.preset_diubah ? ' (diubah)' : ''}</option>`;
@@ -1372,14 +1369,29 @@ function mixerTile(d, st) {
     ${cur && !cur.bawaan && findP(d, 'preset_delete') ? `<button class="cpill icon" data-action="preset-delete" data-id="${id}" title="Hapus preset ${esc(cur.nama)}" aria-label="Hapus preset ${esc(cur.nama)}"><span class="ci">${ic('delete', 'o')}</span></button>` : ''}
     <button class="cpill ${allMuted ? 'on' : ''}" data-action="mute-all" data-id="${id}"><span class="ci">${ic(allMuted ? 'volume_off' : 'volume_up', 'r')}</span>${allMuted ? 'Unmute semua' : 'Mute semua'}</button>
   </div>`;
+  const m = chs.find(c => c.tipe === 'master');
+  const mStep = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${m.id}" data-step="${s}" ${m.bisu ? 'disabled' : ''} aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} master">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
+  const master = !m ? '' : `<div class="mst ${m.bisu ? 'muted' : ''}">
+      <button class="st-head row" data-action="ch-open" data-id="${id}" data-ch="${m.id}" aria-label="Atur Master">
+        <span class="st-ic">${icon(chIcon(m))}</span><span class="st-name">Master</span>
+        <span class="st-go">${ic('tune', 'r')}Atur${ic('chevron_right', 'r')}</span></button>
+      <div class="mst-db" data-db="${m.id}">${fmtDb(m.gain)}</div>
+      <div class="mst-ctl">
+        <div class="level">${mStep(-1)}<div class="grow lockable">
+          <input type="range" class="pslider chparam" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${m.gain}" style="--p:${(m.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100}%"
+            data-id="${id}" data-ch="${m.id}" data-key="gain" aria-label="Gain master" ${m.bisu ? 'disabled' : ''}>
+          ${m.bisu ? `<button class="fader-lock" data-action="muted-hint" data-id="${id}" data-ch="${m.id}" aria-label="Master sedang dibisukan">${ic('lock', 'r')}</button>` : ''}
+        </div>${mStep(1)}</div>
+        <div class="hmeter"><i data-meter="${m.id}" data-dir="h"></i></div>
+      </div>
+      <button class="st-mute wide ${m.bisu ? 'on' : ''}" data-action="ch-mute" data-id="${id}" data-ch="${m.id}" aria-pressed="${m.bisu}">${ic(m.bisu ? 'volume_off' : 'volume_up', 'r')}${m.bisu ? 'Muted' : 'Mute'}</button>
+    </div>`;
   return `<div class="tile span2">
-    ${head(actions)}
-    <div class="tile-c mixer">
-      ${group('Input', inputs)}
-      ${group('Output', chs.filter(c => c.tipe === 'output'))}
-      ${group('Master', chs.filter(c => c.tipe === 'master'))}
+      ${head(actions)}
+      <div class="tile-c">${master}</div>
     </div>
-  </div>`;
+    ${stripCard('in', 'Input', 'mic', 'Mic dan sumber suara yang masuk ke mixer', chs.filter(c => c.tipe === 'input'))}
+    ${stripCard('out', 'Output', 'volume_up', 'Tujuan suara: speaker ruangan dan peserta online', chs.filter(c => c.tipe === 'output'))}`;
 }
 
 /* ---------- Halaman setelan satu kanal: Phantom, Fase, tab Volume / Equalizer / Compressor / Delay ---------- */
@@ -1416,44 +1428,19 @@ function channelPage(d, c) {
 }
 function volTab(d, c) {
   const id = d.id_perangkat, p = (c.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100;
-  const step = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${c.id}" data-step="${s}" aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} gain">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
+  const step = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${c.id}" data-step="${s}" ${c.bisu ? 'disabled' : ''} aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} gain">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
   return `<div class="vol">
     <div class="vol-top"><span class="big"><b data-db="${c.id}">${fmtDb(c.gain)}</b></span><span class="muted">Gain kanal · −60 sampai +12 dB</span></div>
     <div class="level">${step(-1)}<div class="grow">
       <input type="range" class="pslider chparam" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${c.gain}" style="--p:${p}%"
-        data-id="${id}" data-ch="${c.id}" data-key="gain" aria-label="Gain"></div>${step(1)}</div>
+        data-id="${id}" data-ch="${c.id}" data-key="gain" aria-label="Gain" ${c.bisu ? 'disabled' : ''}></div>${step(1)}</div>
+    ${c.bisu ? `<div class="mute-note">${ic('lock', 'r')}<span>Kanal sedang dibisukan, jadi gain dikunci. Tekan <b>Muted</b> di atas untuk menghidupkan, lalu atur gain.</span></div>` : ''}
     <div class="hmeter"><i data-meter="${c.id}" data-dir="h"></i></div>
     <p class="vol-note">Level sinyal kanal saat ini</p>
   </div>`;
 }
 function fxHead(d, c, fx, note) {
   return `<div class="fx-head">${chToggle(d, c, `${fx}.bypass`, 'Bypass')}<span class="muted">${note}</span></div>`;
-}
-function eqSvg(eq, sel) {
-  let g = '';
-  for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) g += `<line class="gl" x1="${fx(f)}" x2="${fx(f)}" y1="${EQT}" y2="${EQH - EQB}"/>`;
-  for (const db of [-15, -10, -5, 0, 5, 10, 15]) g += `<line class="gl ${db === 0 ? 'z' : ''}" x1="${EQL}" x2="${EQW - EQR}" y1="${fy(db)}" y2="${fy(db)}"/>`;
-  for (const [db, l] of [[15, '+15'], [0, '0'], [-15, '−15']]) g += `<text x="${EQL - 8}" y="${fy(db) + 4}" text-anchor="end">${l}</text>`;
-  for (const [f, l, a] of [[20, '20 Hz', 'start'], [100, '100', 'middle'], [1000, '1 kHz', 'middle'], [10000, '10k', 'middle'], [20000, '20 kHz', 'end']])
-    g += `<text x="${fx(f)}" y="${EQH - 8}" text-anchor="${a}">${l}</text>`;
-  const N = 140, pts = [], selPts = [];
-  for (let i = 0; i <= N; i++) {
-    const f = 20 * Math.pow(1000, i / N);
-    const db = eq.bands.reduce((s, b) => s + bandDb(b, f), 0);
-    pts.push(`${fx(f).toFixed(1)},${fy(clamp(db, -18, 18)).toFixed(1)}`);
-    selPts.push(`${fx(f).toFixed(1)},${fy(clamp(bandDb(eq.bands[sel], f), -18, 18)).toFixed(1)}`);
-  }
-  const color = BAND_COLORS[sel % BAND_COLORS.length];
-  g += `<clipPath id="eq-clip"><rect x="${EQL}" y="${EQT}" width="${EQW - EQL - EQR}" height="${EQH - EQT - EQB}"/></clipPath>
-    <g clip-path="url(#eq-clip)">
-      <polygon class="area" fill="${color}" points="${fx(20)},${fy(0)} ${selPts.join(' ')} ${fx(20000)},${fy(0)}"/>
-      <polyline class="curve" points="${pts.join(' ')}"/>
-    </g>`;
-  eq.bands.forEach((b, j) => {
-    g += `<g class="hd ${j === sel ? 'on' : ''}" data-band="${j}" transform="translate(${fx(b.frek)},${fy(isCut(b) ? 0 : b.gain)})">
-      <circle r="${j === sel ? 12 : 10}" fill="${BAND_COLORS[j % BAND_COLORS.length]}"/><text>${j + 1}</text></g>`;
-  });
-  return g;
 }
 function geqSvg(eq, active = -1) {
   const pts = eq.geq.map((b, i) => [gx(i), gy(b.gain)]);
@@ -1490,32 +1477,13 @@ function geqSvg(eq, active = -1) {
   });
   return g;
 }
-function eqCtrl(d, c) {
-  const i = Math.min(S.eqBand, c.eq.bands.length - 1), b = c.eq.bands[i];
-  const attrs = k => `class="eq-in" data-id="${d.id_perangkat}" data-ch="${c.id}" data-band="${i}" data-k="${k}"`;
-  return `<div class="bands">${c.eq.bands.map((bb, j) => `<button class="band ${j === i ? 'on' : ''}" style="--bc:${BAND_COLORS[j % BAND_COLORS.length]}" data-action="eq-band" data-value="${j}">
-      <i></i>Band ${j + 1}<small>${EQ_TYPES.find(t => t[0] === bb.tipe)?.[1]} · ${fmtHz(bb.frek)}</small></button>`).join('')}</div>
-    <div class="band-edit">
-      <label class="fld"><span>Band ${i + 1}</span><select ${attrs('tipe')}>${EQ_TYPES.map(([v, l]) => `<option value="${v}" ${v === b.tipe ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label class="fld"><span>Frek (Hz)</span><input type="number" ${attrs('frek')} min="20" max="20000" step="1" value="${b.frek}"></label>
-      <label class="fld"><span>Gain (dB)</span><input type="number" ${attrs('gain')} min="-15" max="15" step="0.5" value="${b.gain}" ${isCut(b) ? 'disabled title="Tidak dipakai di filter cut"' : ''}></label>
-      <label class="fld"><span>Lebar (Q)</span><input type="number" ${attrs('q')} min="0.1" max="10" step="0.1" value="${b.q}"></label>
-    </div>`;
-}
 function eqTab(d, c) {
-  const i = Math.min(S.eqBand, c.eq.bands.length - 1);
-  const adv = c.eq.mode === 'lanjutan';
-  const modeSeg = `<div class="seg-mini" role="radiogroup" aria-label="Mode equalizer">${[['sederhana', 'Sederhana'], ['lanjutan', 'Lanjutan']].map(([v, l]) =>
-    `<button class="${c.eq.mode === v ? 'on' : ''}" role="radio" aria-checked="${c.eq.mode === v}" data-action="eq-mode" data-id="${d.id_perangkat}" data-ch="${c.id}" data-value="${v}">${l}</button>`).join('')}</div>`;
-  const head = `<div class="fx-head">${chToggle(d, c, 'eq.bypass', 'Bypass')}${modeSeg}
-    <span class="muted">${adv ? 'Untuk teknisi: geser titik pada grafik, atau ubah angka di bawah' : 'Geser titik ke atas untuk memperkuat, ke bawah untuk meredam'}</span></div>`;
-  if (!adv) return `${head}
+  const head = `<div class="fx-head">${chToggle(d, c, 'eq.bypass', 'Bypass')}
+    <span class="muted">Geser titik ke atas untuk memperkuat, ke bawah untuk meredam</span></div>`;
+  return `${head}
     <svg class="geq-svg ${c.eq.bypass ? 'byp' : ''}" id="geq-svg" viewBox="0 0 ${GW} ${GH}" data-id="${d.id_perangkat}" data-ch="${c.id}"
       role="group" aria-label="Equalizer 6 titik">${geqSvg(c.eq)}</svg>
     <div><button class="ghost sm" data-action="tone-reset" data-id="${d.id_perangkat}" data-ch="${c.id}">${ic('restart_alt', 'r')}Reset ke 0 dB</button></div>`;
-  return `${head}
-    <svg class="eq-svg ${c.eq.bypass ? 'byp' : ''}" id="eq-svg" viewBox="0 0 ${EQW} ${EQH}" data-id="${d.id_perangkat}" data-ch="${c.id}">${eqSvg(c.eq, i)}</svg>
-    <div id="eq-ctrl">${eqCtrl(d, c)}</div>`;
 }
 function compGraph(k) {
   const W = 200, P = 20, sc = v => P + (v + 60) / 60 * (W - 2 * P), y = v => W - sc(v);
@@ -1602,7 +1570,30 @@ function render() {
   if (m2) m2.scrollTop = scrolls[m2.dataset.scroll] || 0;
   const u2 = $('.units', view); if (u2 && uScroll) u2.scrollLeft = uScroll;
   renderPreviewBar();
+  syncScrollers();
 }
+const scrollPos = {};
+function updScroller(el) {
+  const card = el.closest('.mx-card'); if (!card) return;
+  const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft;
+  card.classList.toggle('no-ovf', max <= 2);
+  card.classList.toggle('more-l', x > 2);
+  card.classList.toggle('more-r', x < max - 2);
+  const [l, r] = card.querySelectorAll('[data-action="strip-scroll"]');
+  if (l) l.disabled = x <= 2;
+  if (r) r.disabled = x >= max - 2;
+}
+function syncScrollers() {
+  document.querySelectorAll('[data-scroller]').forEach(el => {
+    if (scrollPos[el.dataset.scroller]) el.scrollLeft = scrollPos[el.dataset.scroller];
+    updScroller(el);
+  });
+}
+document.addEventListener('scroll', e => {
+  const el = e.target;
+  if (el.dataset?.scroller) { scrollPos[el.dataset.scroller] = el.scrollLeft; updScroller(el); }
+}, true);
+window.addEventListener('resize', () => document.querySelectorAll('[data-scroller]').forEach(updScroller));
 
 /* ================= Aksi ================= */
 const A = {
@@ -1632,6 +1623,14 @@ const A = {
     const d = devById(el.dataset.id), on = S.states[d.id_perangkat]?.daya === 'on';
     runCommand(d, findP(d, on ? 'power_off' : 'power_on'));
   },
+  'strip-scroll': (el) => {
+    const sc = el.closest('.mx-card')?.querySelector('[data-scroller]');
+    if (sc) sc.scrollBy({ left: +el.dataset.dir * Math.max(sc.clientWidth * 0.8, 112), behavior: 'smooth' });
+  },
+  'muted-hint': (el) => {
+    const c = S.states[el.dataset.id]?.channels?.find(x => x.id === el.dataset.ch);
+    if (c) snack(`${c.nama} sedang dibisukan. Tekan Muted untuk menghidupkan, lalu atur gain.`);
+  },
   'ch-mute': (el) => {
     const d = devById(el.dataset.id);
     const c = S.states[d.id_perangkat]?.channels?.find(x => x.id === el.dataset.ch);
@@ -1658,16 +1657,6 @@ const A = {
   'ch-open': (el) => { S.chSel = { dev: el.dataset.id, ch: el.dataset.ch }; render(); $('.main').scrollTop = 0; },
   'ch-back': () => { S.chSel = null; render(); },
   'ch-tab': (el) => { S.chTab = el.dataset.value; render(); },
-  'eq-band': (el) => { S.eqBand = +el.dataset.value; render(); },
-  'eq-mode': async (el) => {
-    const { d, c } = chOf(el), mode = el.dataset.value;
-    if (c.eq.mode === mode) return;
-    if (mode === 'lanjutan') {
-      const ok = await confirmDialog('Pakai mode lanjutan?', 'Mode ini untuk teknisi audio. Equalizer 6 titik tidak dipakai, diganti 4 band equalizer yang frekuensi, gain, dan lebarnya diatur penuh.', 'Pakai mode lanjutan');
-      if (!ok) return;
-    }
-    chSet(d, c, 'eq.mode', mode, `${chLabel(c)}: equalizer mode ${mode}`);
-  },
   'tone-reset': (el) => { const { d, c } = chOf(el); chSet(d, c, 'eq.geq', GEQ_FREQS.map(frek => ({ frek, gain: 0 })), `${chLabel(c)}: equalizer direset ke 0 dB`); },
   'ch-toggle': (el) => {
     const { d, c } = chOf(el), key = el.dataset.key, on = !getPath(c, key);
@@ -1741,15 +1730,6 @@ document.addEventListener('change', e => {
       }
       runCommand(d, findP(d, 'preset_recall'), { preset: v }, `Preset "${v}" diterapkan`);
     })();
-  } else if (t.classList.contains('eq-in')) {
-    const { d, c } = chOf(t), i = +t.dataset.band, k = t.dataset.k;
-    const b = c.eq.bands[i];
-    const lim = { frek: FREQ_LIMIT[b.tipe] || [20, 20000], gain: [-15, 15], q: [0.1, 10] }[k];
-    const v = k === 'tipe' ? t.value : clamp(+t.value || 0, ...lim);
-    // Ganti tipe → frekuensi ikut disesuaikan ke batas tipe baru.
-    const key = k === 'tipe' ? `eq.bands.${i}` : `eq.bands.${i}.${k}`;
-    const value = k === 'tipe' ? { tipe: v, frek: limitFreq(v, b.frek) } : v;
-    chSet(d, c, key, value, `${chLabel(c)}: Band ${i + 1} ${k === 'tipe' ? EQ_TYPES.find(x => x[0] === v)[1] : k === 'frek' ? fmtHz(v) : k === 'gain' ? fmtDb(v) : 'Q ' + v}`);
   } else if (t.classList.contains('pslider') && t.dataset.kode) {
     const d = devById(t.dataset.id);
     runCommand(d, findP(d, t.dataset.kode), { [t.dataset.name]: +t.value });
@@ -1779,43 +1759,6 @@ setInterval(() => {
   els.forEach(el => { el.style[el.dataset.dir === 'h' ? 'width' : 'height'] = Math.round((lv[el.dataset.meter] ?? 0) * 100) + '%'; });
 }, 120);
 
-/* Geser titik band di grafik EQ: tampilan diperbarui langsung, perintah dikirim saat dilepas. */
-let eqDrag = null;
-function redrawEq() {
-  const { svg, d, c } = eqDrag;
-  svg.innerHTML = eqSvg(c.eq, S.eqBand);
-  const ctrl = $('#eq-ctrl'); if (ctrl) ctrl.innerHTML = eqCtrl(d, c);
-}
-document.addEventListener('pointerdown', e => {
-  const h = e.target.closest('#eq-svg .hd');
-  if (!h) return;
-  const svg = h.ownerSVGElement, d = devById(svg.dataset.id);
-  const c = S.states[d.id_perangkat]?.channels?.find(x => x.id === svg.dataset.ch);
-  if (!c) return;
-  S.eqBand = +h.dataset.band;
-  eqDrag = { svg, d, c, j: S.eqBand, moved: false };
-  svg.setPointerCapture(e.pointerId);
-  e.preventDefault();
-  redrawEq();
-});
-document.addEventListener('pointermove', e => {
-  if (!eqDrag) return;
-  const { svg, c, j } = eqDrag, r = svg.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * EQW, y = (e.clientY - r.top) / r.height * EQH;
-  const b = c.eq.bands[j];
-  b.frek = limitFreq(b.tipe, roundFreq(clamp(xf(x), 20, 20000)));
-  if (!isCut(b)) b.gain = Math.round(clamp(yd(y), -15, 15) * 2) / 2;
-  eqDrag.moved = true;
-  redrawEq();
-});
-document.addEventListener('pointerup', () => {
-  if (!eqDrag) return;
-  const { d, c, j, moved } = eqDrag;
-  eqDrag = null;
-  if (!moved) return;
-  const b = c.eq.bands[j];
-  chSet(d, c, `eq.bands.${j}`, { frek: b.frek, gain: b.gain }, `${chLabel(c)}: Band ${j + 1} ${fmtHz(b.frek)}, ${fmtDb(b.gain)}`);
-});
 /* Equalizer sederhana: tekan di mana saja pada kolom frekuensi lalu geser naik/turun. */
 let geqDrag = null;
 const geqCtx = svg => {
