@@ -211,6 +211,9 @@ button:disabled{cursor:default}
 .bar i{display:block;height:100%;background:var(--red)}
 .wrap8{display:flex;flex-wrap:wrap;gap:8px}
 .wrap8.mt{margin-top:12px}
+.info-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.info-row::-webkit-scrollbar{display:none}
+.info-row .ichip{flex:1 0 auto;white-space:nowrap}
 .cpill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 6px;border-radius:999px;background:#fff;border:1.5px solid var(--border);font-size:14px;font-weight:600;color:var(--g700);white-space:nowrap}
 .cpill:hover{background:#FAFAFA}
 .cpill .ci{width:36px;height:36px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g600)}
@@ -259,7 +262,27 @@ button:disabled{cursor:default}
 .mixer{display:flex;flex-wrap:wrap;gap:16px 20px}
 .mx-label{font-size:11.5px;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
 .mx-group{min-width:0;max-width:100%}
-.mx-strips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.mx-strips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:16px}
+.mx-strips::-webkit-scrollbar{display:none}
+.mx-strips .strip{flex:none;scroll-snap-align:start}
+.mx-scroll{position:relative}
+.mx-scroll::before,.mx-scroll::after{content:"";position:absolute;top:0;bottom:0;width:40px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.mx-scroll::before{left:0;background:linear-gradient(to right,#fff,rgba(255,255,255,0))}
+.mx-scroll::after{right:0;background:linear-gradient(to left,#fff,rgba(255,255,255,0))}
+.mx-card.more-l .mx-scroll::before,.mx-card.more-r .mx-scroll::after{opacity:1}
+.mx-nav{display:flex;gap:8px;flex:none}
+.mx-card.no-ovf .mx-nav{display:none}
+.tile-t b .cnt{margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--chip);font-size:11.5px;font-weight:600;color:var(--g600);vertical-align:2px}
+.mst{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:14px;background:var(--red-50);border:1.5px solid var(--red-sel)}
+.mst-db{min-width:72px;text-align:right;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mst.muted .mst-db{color:var(--g500)}
+.mst .hmeter{margin-top:8px}
+.mst .st-mute.wide{min-width:112px}
+.st-head.row{width:auto;flex-direction:row;gap:8px;padding:8px 8px 8px 10px}
+.st-head.row .st-name{width:auto;height:auto;font-size:14px}
+.st-head.row .st-ic{color:var(--red)}
+.lockable{position:relative}
+@container (max-width:700px){.mst{grid-template-columns:auto 1fr auto}.mst-ctl{grid-column:1/-1;grid-row:2}}
 .st-ic{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--g700);flex:none}
 .st-ic .mi{font-size:16px}
 .strip.master .st-ic{color:var(--red)}
@@ -272,7 +295,20 @@ button:disabled{cursor:default}
 .ichip.link:hover{background:var(--red-50)}
 .strip{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:14px;background:var(--soft);border:1.5px solid transparent}
 .strip.master{background:var(--red-50);border-color:var(--red-sel)}
+.st-head{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 6px;border-radius:12px;background:#fff;border:1.5px solid var(--border);box-shadow:0 1px 2px rgba(16,24,40,.06);transition:background .15s,border-color .15s,transform .1s}
+.st-head:hover{border-color:var(--red-sel)}
+.st-head:active{transform:scale(.97);background:var(--red-50);border-color:var(--red)}
 .st-name{width:100%;height:30px;font-size:12px;font-weight:700;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st-go{display:flex;align-items:center;gap:2px;height:22px;padding:0 4px 0 8px;border-radius:999px;background:var(--red-50);color:var(--red);font-size:11px;font-weight:700}
+.st-go .mi{font-size:13px}
+.st-go .mi:last-child{font-size:15px}
+.st-link.ket{display:block;color:var(--g600);font-weight:500;text-align:center}
+.fader-lock{position:absolute;inset:0;display:grid;place-items:center;color:var(--g700);cursor:not-allowed;z-index:1}
+.fader-lock .mi{font-size:18px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mute-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--g700);line-height:1.4}
+.mute-note .mi{font-size:18px;color:var(--g600)}
+.pslider:disabled{opacity:.45}
+.circle-btn:disabled{opacity:.4;cursor:default}
 .st-db{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .strip.muted .st-db{color:var(--g500)}
 .st-body{display:flex;gap:8px}
@@ -290,10 +326,7 @@ button:disabled{cursor:default}
 .st-mute.on{background:var(--red);border-color:var(--red);color:#fff}
 
 .st-ic{font-size:13px;font-weight:800;color:var(--t87)}
-.st-ic:hover,.st-name:hover{color:var(--red)}
-.st-set{display:flex;align-items:center;gap:3px;height:28px;margin-top:-4px;padding:0 8px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--g600)}
-.st-set .mi{font-size:14px}
-.st-set:hover{background:#ECECEF;color:var(--red)}
+
 .mx-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sel-wrap{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 6px;border-radius:999px;border:1.5px solid var(--border);background:#fff;cursor:pointer}
 .sel-wrap .ci{width:36px;height:36px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g600)}
@@ -529,8 +562,13 @@ const TRUTH = {
       { id: 'mic2', no: 2, nama: 'Mic Meja', tipe: 'input', jenis: 'mic', gain: -12, bisu: true },
       { id: 'wl1', no: 3, nama: 'Mic Wireless 1', tipe: 'input', jenis: 'wireless', gain: -3, bisu: false },
       { id: 'wl2', no: 4, nama: 'Mic Wireless 2', tipe: 'input', jenis: 'wireless', gain: -20, bisu: false },
+      { id: 'mic3', no: 5, nama: 'Mic Podium', tipe: 'input', jenis: 'mic', gain: -6, bisu: false },
+      { id: 'wl3', no: 6, nama: 'Mic Wireless 3', tipe: 'input', jenis: 'wireless', gain: -8, bisu: false },
+      { id: 'mic4', no: 7, nama: 'Mic Tamu', tipe: 'input', jenis: 'mic', gain: -10, bisu: false },
+      { id: 'pc', no: 8, nama: 'Audio PC', tipe: 'input', jenis: 'line', gain: -4, bisu: false },
       { id: 'spk', no: 1, nama: 'Speaker Ruangan', tipe: 'output', jenis: 'speaker', gain: -6, bisu: false, id_perangkat: 'audio-1' },
-      { id: 'vc', no: 2, nama: 'Kirim ke Video Call', tipe: 'output', jenis: 'vc', gain: -12, bisu: false },
+      /* Suara mic ruangan yang dikirim ke PC/codec video call (Zoom, Meet, Teams): ini yang didengar peserta online. */
+      { id: 'vc', no: 2, nama: 'Peserta Online', ket: 'Zoom / Meet', tipe: 'output', jenis: 'vc', gain: -12, bisu: false },
       { id: 'master', nama: 'Master', tipe: 'master', jenis: 'master', gain: 0, bisu: false },
     ],
     /* bawaan = dibuat admin, tidak bisa ditimpa/dihapus dari tablet. */
@@ -1188,8 +1226,8 @@ function controlSection(d, st, pending) {
     <div class="tgrid-wrap"><div class="tgrid">${tiles.join('')}</div></div>
   </div>`;
 }
-function deviceTile([n, v], title, subtitle, trailing = '', child = '') {
-  return `<div class="tile">
+function deviceTile([n, v], title, subtitle, trailing = '', child = '', cls = '') {
+  return `<div class="tile ${cls}">
     <div class="tile-h"><span class="tile-ic">${ic(n, v)}</span>
       <div class="tile-t"><b>${esc(title)}</b>${subtitle ? `<small>${esc(subtitle)}</small>` : ''}</div>${trailing}</div>
     ${child ? `<div class="tile-c">${child}</div>` : ''}
@@ -1259,7 +1297,7 @@ function infoTile(d, st) {
     const c = S.states[m.id_perangkat]?.channels?.find(ch => ch.id_perangkat === d.id_perangkat);
     if (c) route = { m, c };
   }
-  const child = `<div class="wrap8">
+  const child = `<div class="info-row">
     ${route ? `<button class="ichip link" data-action="dev-unit-any" data-id="${route.m.id_perangkat}">${ic('link', 'r')}<span><small>Jalur audio</small><b>${esc(route.m.nama)} · ${esc(route.c.nama)}</b></span></button>` : ''}
     ${chip(['qr_code_2', 'r'], 'Nomor seri', d.sn ?? '-')}
     ${chip(['lan', 'o'], 'Alamat IP', d.ip ?? '-')}
@@ -1267,7 +1305,7 @@ function infoTile(d, st) {
     ${chip(['memory', 'r'], 'Jenis kontrol', d.jenis_kontrol ?? '-')}
     ${suhu != null ? chip(['thermostat', 'r'], 'Suhu', `${suhu}°C`) : ''}
   </div>`;
-  return deviceTile(['info', 'o'], 'Informasi Perangkat', kategoriOf(d), '', child);
+  return deviceTile(['info', 'o'], 'Informasi Perangkat', kategoriOf(d), '', child, 'span2');
 }
 /* Mixer: satu strip per channel = nama, gain (dB), fader + meter level, tombol bisu. */
 /* Pemicu simpan preset: muncul sendiri begitu setelan berbeda dari preset aktif, hilang setelah disimpan/dikembalikan. */
@@ -1284,29 +1322,41 @@ function presetBar(d, st) {
 function mixerTile(d, st) {
   const id = d.id_perangkat, chs = isOnline(st) ? st.channels : null;
   const head = (extra = '') => `<div class="tile-h"><span class="tile-ic">${ic('tune', 'r')}</span>
-    <div class="tile-t"><b>Mixer Audio</b><small>Atur gain dan bisukan tiap channel input dan output</small></div>${extra}</div>`;
+    <div class="tile-t"><b>Mixer Audio</b><small>Master mengatur volume keseluruhan semua output</small></div>${extra}</div>`;
   if (!chs) return `<div class="tile span2">${head()}<div class="tile-c"><div class="card-info first">Status channel belum diketahui</div></div></div>`;
   const strip = c => {
     const muteIcon = c.tipe === 'input' ? (c.bisu ? 'mic_off' : 'mic') : (c.bisu ? 'volume_off' : 'volume_up');
     const p = (c.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100;
     const linked = c.id_perangkat ? devById(c.id_perangkat) : null;
     return `<div class="strip ${c.bisu ? 'muted' : ''} ${c.tipe === 'master' ? 'master' : ''}">
-      <button class="st-ic" data-action="ch-open" data-id="${id}" data-ch="${c.id}" title="Setelan ${esc(chLabel(c))}">${c.no ?? icon(chIcon(c))}</button>
-      <button class="st-name" data-action="ch-open" data-id="${id}" data-ch="${c.id}" title="${esc(c.nama)}">${esc(c.nama)}</button>
-      ${linked ? `<button class="st-link" data-action="dev-unit-any" data-id="${linked.id_perangkat}" title="Buka ${esc(linked.nama)}">${ic('link', 'r')}<span class="ell">${esc(linked.nama)}</span></button>` : '<span class="st-link none"></span>'}
+      <button class="st-head" data-action="ch-open" data-id="${id}" data-ch="${c.id}" aria-label="Atur ${esc(chLabel(c))}">
+        <span class="st-ic">${c.no ?? icon(chIcon(c))}</span>
+        <span class="st-name">${esc(c.nama)}</span>
+        <span class="st-go">${ic('tune', 'r')}Atur${ic('chevron_right', 'r')}</span>
+      </button>
+      ${linked ? `<button class="st-link" data-action="dev-unit-any" data-id="${linked.id_perangkat}" title="Buka ${esc(linked.nama)}">${ic('link', 'r')}<span class="ell">${esc(linked.nama)}</span></button>`
+        : c.ket ? `<span class="st-link ket ell" title="${esc(c.ket)}">${esc(c.ket)}</span>` : '<span class="st-link none"></span>'}
       <div class="st-db" data-db="${c.id}">${fmtDb(c.gain)}</div>
       <div class="st-body">
         <div class="fader"><i class="zero" style="bottom:${-GAIN_MIN / (GAIN_MAX - GAIN_MIN) * 100}%" title="0 dB"></i>
           <input type="range" class="pslider vfader" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${c.gain}" style="--p:${p}%"
-            data-id="${id}" data-ch="${c.id}" aria-label="Gain ${esc(c.nama)}"></div>
+            data-id="${id}" data-ch="${c.id}" aria-label="Gain ${esc(c.nama)}" ${c.bisu ? 'disabled' : ''}>
+          ${c.bisu ? `<button class="fader-lock" data-action="muted-hint" data-id="${id}" data-ch="${c.id}" aria-label="${esc(c.nama)} sedang dibisukan">${ic('lock', 'r')}</button>` : ''}</div>
         <div class="meter"><i data-meter="${c.id}"></i></div>
       </div>
       <button class="st-mute ${c.bisu ? 'on' : ''}" data-action="ch-mute" data-id="${id}" data-ch="${c.id}" aria-pressed="${c.bisu}">${ic(muteIcon, 'r')}${c.bisu ? 'Muted' : 'Mute'}</button>
-      <button class="st-set" data-action="ch-open" data-id="${id}" data-ch="${c.id}">${ic('tune', 'r')}Setelan</button>
     </div>`;
   };
-  const group = (label, list) => list.length ? `<div class="mx-group"><div class="mx-label">${label}</div><div class="mx-strips">${list.map(strip).join('')}</div></div>` : '';
-  const inputs = chs.filter(c => c.tipe === 'input');
+  /* Jumlah kanal tidak tetap: geser (swipe) sebagai cara utama, panah sebagai petunjuk + alternatif, bayangan tepi = masih ada kanal. */
+  const stripCard = (key, title, iconName, sub, list) => !list.length ? '' : `<div class="tile span2 mx-card">
+    <div class="tile-h"><span class="tile-ic">${ic(iconName, 'r')}</span>
+      <div class="tile-t"><b>${title} <span class="cnt">${list.length} kanal</span></b><small>${sub}</small></div>
+      <div class="mx-nav">
+        <button class="circle-btn" data-action="strip-scroll" data-dir="-1" aria-label="Kanal sebelumnya">${ic('chevron_left', 'r')}</button>
+        <button class="circle-btn" data-action="strip-scroll" data-dir="1" aria-label="Kanal berikutnya">${ic('chevron_right', 'r')}</button>
+      </div></div>
+    <div class="mx-scroll"><div class="mx-strips" data-scroller="${id}-${key}">${list.map(strip).join('')}</div></div>
+  </div>`;
   const allMuted = chs.filter(c => c.tipe !== 'master').every(c => c.bisu);
   const presets = st.presets || [], cur = presets.find(p => p.nama === st.preset);
   const opt = p => `<option value="${esc(p.nama)}" ${p.nama === st.preset ? 'selected' : ''}>${esc(p.nama)}${p.nama === st.preset && st.preset_diubah ? ' (diubah)' : ''}</option>`;
@@ -1319,14 +1369,29 @@ function mixerTile(d, st) {
     ${cur && !cur.bawaan && findP(d, 'preset_delete') ? `<button class="cpill icon" data-action="preset-delete" data-id="${id}" title="Hapus preset ${esc(cur.nama)}" aria-label="Hapus preset ${esc(cur.nama)}"><span class="ci">${ic('delete', 'o')}</span></button>` : ''}
     <button class="cpill ${allMuted ? 'on' : ''}" data-action="mute-all" data-id="${id}"><span class="ci">${ic(allMuted ? 'volume_off' : 'volume_up', 'r')}</span>${allMuted ? 'Unmute semua' : 'Mute semua'}</button>
   </div>`;
+  const m = chs.find(c => c.tipe === 'master');
+  const mStep = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${m.id}" data-step="${s}" ${m.bisu ? 'disabled' : ''} aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} master">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
+  const master = !m ? '' : `<div class="mst ${m.bisu ? 'muted' : ''}">
+      <button class="st-head row" data-action="ch-open" data-id="${id}" data-ch="${m.id}" aria-label="Atur Master">
+        <span class="st-ic">${icon(chIcon(m))}</span><span class="st-name">Master</span>
+        <span class="st-go">${ic('tune', 'r')}Atur${ic('chevron_right', 'r')}</span></button>
+      <div class="mst-db" data-db="${m.id}">${fmtDb(m.gain)}</div>
+      <div class="mst-ctl">
+        <div class="level">${mStep(-1)}<div class="grow lockable">
+          <input type="range" class="pslider chparam" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${m.gain}" style="--p:${(m.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100}%"
+            data-id="${id}" data-ch="${m.id}" data-key="gain" aria-label="Gain master" ${m.bisu ? 'disabled' : ''}>
+          ${m.bisu ? `<button class="fader-lock" data-action="muted-hint" data-id="${id}" data-ch="${m.id}" aria-label="Master sedang dibisukan">${ic('lock', 'r')}</button>` : ''}
+        </div>${mStep(1)}</div>
+        <div class="hmeter"><i data-meter="${m.id}" data-dir="h"></i></div>
+      </div>
+      <button class="st-mute wide ${m.bisu ? 'on' : ''}" data-action="ch-mute" data-id="${id}" data-ch="${m.id}" aria-pressed="${m.bisu}">${ic(m.bisu ? 'volume_off' : 'volume_up', 'r')}${m.bisu ? 'Muted' : 'Mute'}</button>
+    </div>`;
   return `<div class="tile span2">
-    ${head(actions)}
-    <div class="tile-c mixer">
-      ${group('Input', inputs)}
-      ${group('Output', chs.filter(c => c.tipe === 'output'))}
-      ${group('Master', chs.filter(c => c.tipe === 'master'))}
+      ${head(actions)}
+      <div class="tile-c">${master}</div>
     </div>
-  </div>`;
+    ${stripCard('in', 'Input', 'mic', 'Mic dan sumber suara yang masuk ke mixer', chs.filter(c => c.tipe === 'input'))}
+    ${stripCard('out', 'Output', 'volume_up', 'Tujuan suara: speaker ruangan dan peserta online', chs.filter(c => c.tipe === 'output'))}`;
 }
 
 /* ---------- Halaman setelan satu kanal: Phantom, Fase, tab Volume / Equalizer / Compressor / Delay ---------- */
@@ -1363,12 +1428,13 @@ function channelPage(d, c) {
 }
 function volTab(d, c) {
   const id = d.id_perangkat, p = (c.gain - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100;
-  const step = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${c.id}" data-step="${s}" aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} gain">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
+  const step = s => `<button class="circle-btn" data-action="ch-step" data-id="${id}" data-ch="${c.id}" data-step="${s}" ${c.bisu ? 'disabled' : ''} aria-label="${s > 0 ? 'Naikkan' : 'Turunkan'} gain">${ic(s > 0 ? 'add' : 'remove', 'r')}</button>`;
   return `<div class="vol">
     <div class="vol-top"><span class="big"><b data-db="${c.id}">${fmtDb(c.gain)}</b></span><span class="muted">Gain kanal · −60 sampai +12 dB</span></div>
     <div class="level">${step(-1)}<div class="grow">
       <input type="range" class="pslider chparam" min="${GAIN_MIN}" max="${GAIN_MAX}" step="1" value="${c.gain}" style="--p:${p}%"
-        data-id="${id}" data-ch="${c.id}" data-key="gain" aria-label="Gain"></div>${step(1)}</div>
+        data-id="${id}" data-ch="${c.id}" data-key="gain" aria-label="Gain" ${c.bisu ? 'disabled' : ''}></div>${step(1)}</div>
+    ${c.bisu ? `<div class="mute-note">${ic('lock', 'r')}<span>Kanal sedang dibisukan, jadi gain dikunci. Tekan <b>Muted</b> di atas untuk menghidupkan, lalu atur gain.</span></div>` : ''}
     <div class="hmeter"><i data-meter="${c.id}" data-dir="h"></i></div>
     <p class="vol-note">Level sinyal kanal saat ini</p>
   </div>`;
@@ -1504,7 +1570,30 @@ function render() {
   if (m2) m2.scrollTop = scrolls[m2.dataset.scroll] || 0;
   const u2 = $('.units', view); if (u2 && uScroll) u2.scrollLeft = uScroll;
   renderPreviewBar();
+  syncScrollers();
 }
+const scrollPos = {};
+function updScroller(el) {
+  const card = el.closest('.mx-card'); if (!card) return;
+  const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft;
+  card.classList.toggle('no-ovf', max <= 2);
+  card.classList.toggle('more-l', x > 2);
+  card.classList.toggle('more-r', x < max - 2);
+  const [l, r] = card.querySelectorAll('[data-action="strip-scroll"]');
+  if (l) l.disabled = x <= 2;
+  if (r) r.disabled = x >= max - 2;
+}
+function syncScrollers() {
+  document.querySelectorAll('[data-scroller]').forEach(el => {
+    if (scrollPos[el.dataset.scroller]) el.scrollLeft = scrollPos[el.dataset.scroller];
+    updScroller(el);
+  });
+}
+document.addEventListener('scroll', e => {
+  const el = e.target;
+  if (el.dataset?.scroller) { scrollPos[el.dataset.scroller] = el.scrollLeft; updScroller(el); }
+}, true);
+window.addEventListener('resize', () => document.querySelectorAll('[data-scroller]').forEach(updScroller));
 
 /* ================= Aksi ================= */
 const A = {
@@ -1533,6 +1622,14 @@ const A = {
   'ifp-power': (el) => {
     const d = devById(el.dataset.id), on = S.states[d.id_perangkat]?.daya === 'on';
     runCommand(d, findP(d, on ? 'power_off' : 'power_on'));
+  },
+  'strip-scroll': (el) => {
+    const sc = el.closest('.mx-card')?.querySelector('[data-scroller]');
+    if (sc) sc.scrollBy({ left: +el.dataset.dir * Math.max(sc.clientWidth * 0.8, 112), behavior: 'smooth' });
+  },
+  'muted-hint': (el) => {
+    const c = S.states[el.dataset.id]?.channels?.find(x => x.id === el.dataset.ch);
+    if (c) snack(`${c.nama} sedang dibisukan. Tekan Muted untuk menghidupkan, lalu atur gain.`);
   },
   'ch-mute': (el) => {
     const d = devById(el.dataset.id);
